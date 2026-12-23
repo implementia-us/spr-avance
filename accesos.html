@@ -3,134 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPR Group: accesos y paneles por rol, ejemplo</title>
+<title>SPR Group: así trabaja el sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Inter, Arial, sans-serif; background:#0d1b26; color:#e8edf1; }
-  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
-  .mark { font-family: Archivo, Arial, sans-serif; font-weight:800; font-size:30px; letter-spacing:1px; }
-  .mark span { color:#eb161a; }
-  .sub { color:#f5b921; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
-  h1 { font-size:26px; margin:26px 0 8px; }
-  p.lead { color:#b9c6d0; line-height:1.55; max-width:760px; }
-  .demo-tag { display:inline-block; background:#f5b921; color:#0d1b26; font-weight:700; font-size:12px; padding:3px 10px; border-radius:3px; margin-top:14px; letter-spacing:1px; }
-  .grid { display:grid; grid-template-columns:320px 1fr; gap:22px; margin-top:26px; }
-  @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
-  .card { background:#122636; border:1px solid #1f3a4f; border-radius:3px; padding:20px; }
-  .card h2 { font-size:16px; margin-bottom:14px; color:#fff; }
-  label { display:block; font-size:12px; color:#9fb2c1; margin:12px 0 5px; letter-spacing:1px; text-transform:uppercase; }
-  input, select { width:100%; background:#0d1b26; border:1px solid #2b4a61; color:#e8edf1; padding:10px; border-radius:3px; font-size:14px; }
-  .btn { margin-top:16px; width:100%; background:#f5b921; color:#0d1b26; border:0; font-weight:700; padding:11px; border-radius:3px; cursor:pointer; font-size:14px; }
-  .roles { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-  .role { background:#0d1b26; border:1px solid #2b4a61; color:#cfe0ec; padding:8px 12px; border-radius:3px; cursor:pointer; font-size:13px; }
-  .role.active { background:#f5b921; color:#0d1b26; border-color:#f5b921; font-weight:700; }
-  .perm { font-size:13px; color:#b9c6d0; line-height:1.6; margin-bottom:14px; }
-  .perm strong { color:#f5b921; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:16px; }
-  .stat { background:#0d1b26; border:1px solid #1f3a4f; border-radius:3px; padding:12px; }
-  .stat .n { font-size:24px; font-weight:800; color:#fff; }
-  .stat .t { font-size:11px; color:#9fb2c1; text-transform:uppercase; letter-spacing:1px; margin-top:3px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th { text-align:left; color:#9fb2c1; font-weight:600; padding:7px 8px; border-bottom:1px solid #2b4a61; text-transform:uppercase; font-size:11px; letter-spacing:1px; }
-  td { padding:8px; border-bottom:1px solid #1a3247; color:#dbe6ee; }
-  .ok { color:#7dd87d; } .warn { color:#f5b921; }
-  .note { margin-top:22px; font-size:13px; color:#8fa5b5; line-height:1.6; }
-  footer { margin-top:34px; font-size:12px; color:#63798a; }
+  :root{
+    --bg:#0a1620; --panel:#0e2233; --panel2:#0b1c2b; --line:#1d3a50; --line2:#2a4d68;
+    --txt:#e9eff4; --mut:#9db2c2; --dim:#6e879a;
+    --gold:#fad032; --red:#eb161a; --blue:#2f6fb2; --silver:#cad1d1; --green:#43c465;
+    --wa:#0c1a14; --wabub:#144d33; --wabub2:#1d2c22;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  /* header */
+  header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d2032,#0a1620)}
+  .hrow{display:flex;align-items:center;gap:16px;padding:20px 0}
+  .logo{display:flex;align-items:baseline;gap:10px}
+  .logo .spr{font-family:Archivo,sans-serif;font-weight:800;font-size:34px;letter-spacing:2px;color:var(--silver)}
+  .logo .spr b{color:var(--red);font-weight:800}
+  .logo .bar{height:4px;background:var(--gold);margin-top:2px}
+  .logo small{display:block;font-size:11px;letter-spacing:3px;color:var(--mut);text-transform:uppercase;margin-top:3px}
+  .htag{margin-left:auto;text-align:right;font-size:12px;color:var(--dim);line-height:1.5}
+  .htag strong{color:var(--gold);letter-spacing:1px}
+  /* hero */
+  .hero{padding:52px 0 8px}
+  .kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+  h1{font-family:Archivo,sans-serif;font-size:40px;line-height:1.12;font-weight:800;margin:14px 0 14px;max-width:820px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{color:var(--mut);font-size:17px;line-height:1.65;max-width:780px}
+  .demotag{display:inline-block;margin-top:18px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;padding:6px 12px;border-radius:3px;text-transform:uppercase}
+  section{padding:44px 0 6px}
+  h2{font-family:Archivo,sans-serif;font-size:26px;font-weight:800;margin-bottom:8px}
+  h2 .n{color:var(--red);margin-right:10px}
+  .sub{color:var(--mut);line-height:1.6;max-width:800px;margin-bottom:24px}
+  /* login + matrix */
+  .cols{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:24px}
+  .card h3{font-size:15px;margin-bottom:16px;letter-spacing:.4px}
+  label{display:block;font-size:11px;color:var(--mut);letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px}
+  .field{background:var(--panel2);border:1px solid var(--line2);border-radius:3px;padding:11px 12px;font-size:14px;color:var(--txt);display:flex;justify-content:space-between;align-items:center}
+  .field .dots{color:var(--dim);letter-spacing:3px}
+  .loginbtn{margin-top:18px;width:100%;background:var(--gold);color:#141414;border:0;font-weight:700;font-size:14px;padding:12px;border-radius:3px;cursor:pointer}
+  .fineprint{font-size:12px;color:var(--dim);line-height:1.6;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px 10px;border-bottom:2px solid var(--line2)}
+  td{padding:11px 10px;border-bottom:1px solid var(--line);color:#d7e2ea;vertical-align:top}
+  td.role{font-weight:600;color:#fff;white-space:nowrap}
+  td.role span{display:block;font-weight:400;font-size:12px;color:var(--dim);margin-top:2px}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:#54707f}
+  .only{color:var(--gold);font-weight:700}
+  .alert{margin-top:16px;border-left:4px solid var(--red);background:#160f14;padding:14px 16px;font-size:14px;line-height:1.6;color:#f0d9d9}
+  .alert strong{color:#fff}
+  /* simulation */
+  .simgrid{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
+  @media(max-width:900px){.simgrid{grid-template-columns:1fr}}
+  .phone{width:340px;max-width:100%;margin:0 auto;background:#05090c;border:1px solid var(--line2);border-radius:26px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .screen{background:var(--wa);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:600px}
+  .wahead{background:#12291d;padding:12px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #1d3a2a}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:800;font-size:13px;color:#fff;flex:none}
+  .wahead .nm{font-size:14px;font-weight:600}
+  .wahead .st{font-size:11px;color:#8fd0a4}
+  .chat{flex:1;padding:14px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:18px 18px}
+  .msg{max-width:82%;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.5;opacity:0;transform:translateY(8px);transition:all .45s ease;position:relative}
+  .msg.show{opacity:1;transform:none}
+  .msg .tm{display:block;text-align:right;font-size:10px;color:rgba(255,255,255,.45);margin-top:4px}
+  .in{background:var(--wabub2);align-self:flex-start;border-top-left-radius:2px}
+  .out{background:var(--wabub);align-self:flex-end;border-top-right-radius:2px}
+  .sysmsg{align-self:center;background:#1b2a33;color:#cfe0ec;font-size:11.5px;padding:6px 12px;border-radius:6px;text-align:center;max-width:92%}
+  .photo{background:#20312a;border:1px dashed #3f6b52;border-radius:6px;padding:10px;font-size:12px;color:#bfe3cc;margin-bottom:6px}
+  .feed{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:3px;padding:14px 16px;opacity:.35;transition:all .4s ease}
+  .step.on{opacity:1;border-left-color:var(--gold)}
+  .step .tm2{font-family:Archivo,sans-serif;font-weight:800;color:var(--gold);font-size:14px;white-space:nowrap;padding-top:1px}
+  .step h4{font-size:14.5px;margin-bottom:3px}
+  .step p{font-size:13px;color:var(--mut);line-height:1.55}
+  .playrow{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+  .play{background:var(--gold);color:#141414;border:0;font-weight:700;padding:11px 20px;border-radius:3px;cursor:pointer;font-size:14px}
+  .play:hover{background:#ffd94d}
+  .playnote{font-size:12.5px;color:var(--dim)}
+  /* dashboards */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tab{background:var(--panel2);border:1px solid var(--line2);color:#cfe0ec;padding:10px 16px;border-radius:3px;cursor:pointer;font-size:13.5px;font-weight:600}
+  .tab small{display:block;font-weight:400;color:var(--dim);font-size:11.5px;margin-top:2px}
+  .tab.active{background:var(--gold);color:#141414;border-color:var(--gold)}
+  .tab.active small{color:#5c4a00}
+  .dash{display:none}
+  .dash.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .dashhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:16px}
+  .dashhead .who{font-family:Archivo,sans-serif;font-size:20px;font-weight:800}
+  .dashhead .sees{color:var(--mut);font-size:13.5px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px}
+  .kpi .n{font-family:Archivo,sans-serif;font-size:30px;font-weight:800}
+  .kpi .t{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;line-height:1.5}
+  .score{display:inline-block;background:#12351f;color:#7dd87d;font-weight:700;font-size:12px;padding:2px 8px;border-radius:3px}
+  .score.mid{background:#3a2f10;color:var(--gold)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:20px;background:#17334d;color:#a9cbe8}
+  .pill.g{background:#12351f;color:#7dd87d}.pill.y{background:#3a2f10;color:var(--gold)}.pill.r{background:#3d1414;color:#ff9c9c}
+  footer{margin:56px 0 40px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--dim);line-height:1.7}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="mark">SPR<span>.</span></div>
-  <div class="sub">SPR Group LLC, Staffing and Recruiting</div>
 
-  <h1>Acceso al sistema desde la web, con usuario y contraseña</h1>
-  <p class="lead">Cada persona del equipo entra desde la página de SPR con su propio usuario y contraseña, y el sistema le muestra solamente la información que le corresponde según su rol. Nadie ve de más, y todo queda registrado en el mismo lugar.</p>
-  <div class="demo-tag">EJEMPLO PARA MOSTRAR, CON DATOS DE MUESTRA</div>
-
-  <div class="grid">
-    <div class="card">
-      <h2>Ingreso al sistema</h2>
-      <label>Usuario</label>
-      <input id="f-user" type="text" value="jairo.tampa" readonly>
-      <label>Contraseña</label>
-      <input type="password" value="**********" readonly>
-      <label>Rol de ejemplo</label>
-      <select id="f-role">
-        <option value="dueno">Dueño, Alejandro</option>
-        <option value="admin">Administración, Cony</option>
-        <option value="rrhh">Recursos Humanos</option>
-        <option value="sup1" selected>Supervisor, Jairo (Tampa y Orlando)</option>
-        <option value="sup2">Supervisor, Juan Camilo (Naples y Fort Myers)</option>
-      </select>
-      <button class="btn" onclick="showRole(document.getElementById('f-role').value)">Entrar al panel</button>
-      <p class="note">En el sistema real cada usuario entra con su clave personal y ve únicamente su panel. Los permisos los define el dueño.</p>
-    </div>
-
-    <div class="card">
-      <div class="roles">
-        <button class="role" data-r="dueno" onclick="showRole('dueno')">Dueño</button>
-        <button class="role" data-r="admin" onclick="showRole('admin')">Administración</button>
-        <button class="role" data-r="rrhh" onclick="showRole('rrhh')">Recursos Humanos</button>
-        <button class="role active" data-r="sup1" onclick="showRole('sup1')">Supervisor Jairo</button>
-        <button class="role" data-r="sup2" onclick="showRole('sup2')">Supervisor Juan Camilo</button>
+<header>
+  <div class="wrap hrow">
+    <div class="logo">
+      <div>
+        <div class="spr">SP<b>R</b></div>
+        <div class="bar"></div>
+        <small>SPR Group LLC</small>
       </div>
-      <div id="panel"></div>
     </div>
+    <div class="htag"><strong>SISTEMA DE RECLUTAMIENTO</strong><br>Panel de demostración con datos de ejemplo</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Cómo entra cada persona al sistema</div>
+    <h1>Un solo sistema. <em>Cada persona ve únicamente lo suyo.</em></h1>
+    <p class="lead">Desde la página de SPR, cada integrante del equipo entra con su propio usuario y contraseña y cae directo en su panel. El dueño ve la empresa completa. Administración ve lo que necesita para pagar. Recursos Humanos ve las altas. Y cada supervisor ve solamente su zona, sus pedidos y su gente. Sin planillas sueltas, sin mensajes perdidos, sin que nadie vea de más.</p>
+    <div class="demotag">Demostración, datos de ejemplo</div>
   </div>
 
-  <p class="note">Cómo se reparte la información: el dueño ve todo el sistema y define los permisos. Administración ve horas, tarifas y asistencia, que es lo que necesita para liquidar los pagos. Recursos Humanos ve los datos de las personas aprobadas para completar el alta y la documentación. Cada supervisor ve solamente su zona: sus pedidos, sus candidatos y la asistencia de su gente.</p>
-  <footer>SPR Group LLC. Ejemplo de accesos y paneles, diciembre de 2026.</footer>
+  <section>
+    <h2><span class="n">01</span>El ingreso y los permisos</h2>
+    <p class="sub">Los permisos no son un detalle técnico, son la garantía de que la información queda ordenada. Esta tabla es el corazón del sistema y se entiende en diez segundos.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Ingreso al sistema, sprjobs.com</h3>
+        <label>Usuario</label>
+        <div class="field"><span>jairo.tampa</span><span class="dots">supervisor</span></div>
+        <label>Contraseña</label>
+        <div class="field"><span class="dots">••••••••••</span></div>
+        <button class="loginbtn" type="button">Entrar a mi panel</button>
+        <p class="fineprint">Cada usuario es personal e intransferible. Todo lo que cada persona aprueba o modifica queda registrado con su nombre y la hora.</p>
+      </div>
+      <div class="card">
+        <h3>Quién ve qué, sin vueltas</h3>
+        <table>
+          <tr><th>Rol</th><th>Todas las zonas</th><th>Candidatos y base</th><th>Horas y tarifas</th><th>Documentos y altas</th><th>Solo su zona</th></tr>
+          <tr><td class="role">Alejandro<span>Dueño</span></td><td class="yes">Sí</td><td class="yes">Sí</td><td class="yes">Sí</td><td class="yes">Sí</td><td class="no">Ve todo</td></tr>
+          <tr><td class="role">Cony<span>Administración</span></td><td class="no">No</td><td class="no">No</td><td class="yes">Sí</td><td class="no">No</td><td class="no">No aplica</td></tr>
+          <tr><td class="role">Equipo RRHH<span>Recursos Humanos</span></td><td class="no">No</td><td class="no">Solo aprobados</td><td class="no">No</td><td class="yes">Sí</td><td class="no">No aplica</td></tr>
+          <tr><td class="role">Jairo<span>Supervisor, Tampa y Orlando</span></td><td class="no">No</td><td class="only">Solo su zona</td><td class="only">Su gente</td><td class="no">No</td><td class="yes">Sí</td></tr>
+          <tr><td class="role">Juan Camilo<span>Supervisor, Naples y Fort Myers</span></td><td class="no">No</td><td class="only">Solo su zona</td><td class="only">Su gente</td><td class="no">No</td><td class="yes">Sí</td></tr>
+        </table>
+        <div class="alert"><strong>Regla de oro:</strong> un supervisor jamás ve otra zona ni la vista del dueño. Jairo no puede ver la gente de Juan Camilo, y ninguno de los dos ve tarifas de toda la empresa ni la base completa. Cada uno trabaja sobre lo suyo, y el dueño controla todo desde arriba.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>El sistema trabajando</h2>
+    <p class="sub">Esto pasa solo, a toda hora, sin que nadie cargue datos a mano. Rebeca, la asistente del sistema, atiende al candidato por WhatsApp, lo filtra pregunta por pregunta y le entrega el resultado al supervisor. Miralo en vivo en el teléfono.</p>
+    <div class="playrow">
+      <button class="play" id="playBtn" type="button">Ver la simulación</button>
+      <span class="playnote">Un candidato entra, Rebeca lo filtra, Jairo aprueba, y a la mañana siguiente el sistema controla la asistencia y resuelve una emergencia.</span>
+    </div>
+    <div class="simgrid">
+      <div class="phone">
+        <div class="screen">
+          <div class="wahead">
+            <div class="avatar">R</div>
+            <div><div class="nm">Rebeca, SPR Group</div><div class="st">en línea, responde al instante</div></div>
+          </div>
+          <div class="chat" id="chat"></div>
+        </div>
+      </div>
+      <div class="feed" id="feed">
+        <div class="step" data-s="1"><div class="tm2">09:41</div><div><h4>Entra un candidato por el anuncio de Tampa</h4><p>La persona toca el anuncio y cae directo en el WhatsApp del sistema con el código del pedido. Rebeca lo atiende en el acto, sin horario y sin que Jairo toque el teléfono.</p></div></div>
+        <div class="step" data-s="2"><div class="tm2">09:42</div><div><h4>Rebeca corre el filtro completo</h4><p>Oficio, ciudad, experiencia, herramientas, transporte, disponibilidad y correo. Una pregunta por vez, como una conversación normal. El que no cumple queda registrado igual para futuros pedidos.</p></div></div>
+        <div class="step" data-s="3"><div class="tm2">09:47</div><div><h4>El resultado le llega a Jairo por WhatsApp</h4><p>Rebeca le manda el resumen con el puntaje del candidato y los datos clave. Jairo aprueba o rechaza con un toque, desde donde esté.</p></div></div>
+        <div class="step" data-s="4"><div class="tm2">06:50</div><div><h4>Control de asistencia de la mañana siguiente</h4><p>Cada trabajador confirma su llegada con una foto geolocalizada desde la obra. El sistema la valida contra la dirección del proyecto y la guarda en su ficha como respaldo.</p></div></div>
+        <div class="step" data-s="5"><div class="tm2">07:05</div><div><h4>Emergencia resuelta sin llamar a nadie</h4><p>Un trabajador no se presenta. El sistema detecta el faltante, avisa a Jairo y activa la lista de espera de esa zona hasta cubrir el puesto. Lo que a mano lleva una o dos horas, acá se resuelve en minutos.</p></div></div>
+        <div class="step" data-s="6"><div class="tm2">22:00</div><div><h4>Cierre del día automático</h4><p>Recursos Humanos recibe por correo el resumen con las personas asignadas y su documentación, y el dueño ve los números del día en su panel. Nadie cargó una planilla.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>El panel de cada rol</h2>
+    <p class="sub">Tocá cada rol y mirá exactamente lo que esa persona ve cuando entra. Nada más que eso.</p>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-d="dueno" type="button">Alejandro<small>Dueño, ve todo</small></button>
+      <button class="tab" data-d="admin" type="button">Cony<small>Administración</small></button>
+      <button class="tab" data-d="rrhh" type="button">Recursos Humanos<small>Altas y documentos</small></button>
+      <button class="tab" data-d="sup1" type="button">Jairo<small>Tampa y Orlando</small></button>
+      <button class="tab" data-d="sup2" type="button">Juan Camilo<small>Naples y Fort Myers</small></button>
+    </div>
+
+    <div class="dash active" id="d-dueno">
+      <div class="dashhead"><span class="who">Panel del dueño</span><span class="sees">Ve las tres zonas, la base completa y los números de la empresa.</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">412</div><div class="t">Personas en la base propia</div></div>
+        <div class="kpi"><div class="n">38</div><div class="t">Candidatos esta semana</div></div>
+        <div class="kpi"><div class="n">6</div><div class="t">Pedidos activos</div></div>
+        <div class="kpi"><div class="n">27</div><div class="t">Personas trabajando hoy</div></div>
+        <div class="kpi"><div class="n">96%</div><div class="t">Asistencia de la semana</div></div>
+      </div>
+      <table>
+        <tr><th>Zona</th><th>Supervisor</th><th>Pedidos activos</th><th>Candidatos en filtro</th><th>Trabajando hoy</th><th>Estado</th></tr>
+        <tr><td>Tampa y Orlando</td><td>Jairo</td><td>3</td><td>22</td><td>15</td><td><span class="pill g">En marcha</span></td></tr>
+        <tr><td>Naples y Fort Myers</td><td>Juan Camilo</td><td>2</td><td>11</td><td>8</td><td><span class="pill g">En marcha</span></td></tr>
+        <tr><td>Miami y Palm Bay</td><td>Por asignar</td><td>1</td><td>5</td><td>4</td><td><span class="pill y">Activando</span></td></tr>
+      </table>
+    </div>
+
+    <div class="dash" id="d-admin">
+      <div class="dashhead"><span class="who">Panel de administración</span><span class="sees">Cony ve horas, tarifas y asistencia para liquidar los pagos. No ve el reclutamiento ni las conversaciones.</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">1,043</div><div class="t">Horas esta semana</div></div>
+        <div class="kpi"><div class="n">27</div><div class="t">Personas a liquidar</div></div>
+        <div class="kpi"><div class="n">27</div><div class="t">Asistencias con foto validada</div></div>
+        <div class="kpi"><div class="n">0</div><div class="t">Faltas sin aviso</div></div>
+      </div>
+      <table>
+        <tr><th>Persona</th><th>Obra</th><th>Horas</th><th>Tarifa registrada</th><th>Asistencia</th></tr>
+        <tr><td>Ejemplo, Carlos M.</td><td>Tampa</td><td>40</td><td>Sí</td><td><span class="pill g">Foto con ubicación</span></td></tr>
+        <tr><td>Ejemplo, José R.</td><td>Orlando</td><td>38</td><td>Sí</td><td><span class="pill g">Foto con ubicación</span></td></tr>
+        <tr><td>Ejemplo, Luis P.</td><td>Tampa</td><td>40</td><td>Sí</td><td><span class="pill g">Foto con ubicación</span></td></tr>
+      </table>
+    </div>
+
+    <div class="dash" id="d-rrhh">
+      <div class="dashhead"><span class="who">Panel de Recursos Humanos</span><span class="sees">Ve únicamente las personas que el supervisor ya aprobó, con su documentación, para completar el alta en la empresa que contrata.</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">9</div><div class="t">Altas esta semana</div></div>
+        <div class="kpi"><div class="n">7</div><div class="t">Documentación completa</div></div>
+        <div class="kpi"><div class="n">2</div><div class="t">Documentos en gestión</div></div>
+        <div class="kpi"><div class="n">22:00</div><div class="t">Resumen diario por correo</div></div>
+      </div>
+      <table>
+        <tr><th>Persona</th><th>Aprobada por</th><th>Documentación</th><th>Estado</th></tr>
+        <tr><td>Ejemplo, Carlos M.</td><td>Jairo</td><td>Completa</td><td><span class="pill g">Alta lista</span></td></tr>
+        <tr><td>Ejemplo, Ana G.</td><td>Juan Camilo</td><td>Falta un documento</td><td><span class="pill y">En gestión</span></td></tr>
+        <tr><td>Ejemplo, José R.</td><td>Jairo</td><td>Completa</td><td><span class="pill g">Alta lista</span></td></tr>
+      </table>
+    </div>
+
+    <div class="dash" id="d-sup1">
+      <div class="dashhead"><span class="who">Panel de Jairo</span><span class="sees">Solamente su zona, Tampa y Orlando. Sus pedidos, sus candidatos para aprobar y la asistencia de su gente.</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">3</div><div class="t">Pedidos activos de su zona</div></div>
+        <div class="kpi"><div class="n">22</div><div class="t">Candidatos filtrados</div></div>
+        <div class="kpi"><div class="n">3</div><div class="t">Esperando su aprobación</div></div>
+        <div class="kpi"><div class="n">15</div><div class="t">Confirmados para mañana</div></div>
+      </div>
+      <table>
+        <tr><th>Candidato</th><th>Ciudad</th><th>Experiencia</th><th>Puntaje</th><th>Estado</th></tr>
+        <tr><td>Ejemplo, Carlos M.</td><td>Tampa</td><td>6 años, herramientas propias</td><td><span class="score">92%</span></td><td><span class="pill y">Esperando aprobación</span></td></tr>
+        <tr><td>Ejemplo, José R.</td><td>Orlando</td><td>4 años, transporte propio</td><td><span class="score">88%</span></td><td><span class="pill g">Aprobado</span></td></tr>
+        <tr><td>Ejemplo, Luis P.</td><td>Tampa</td><td>8 años, disponibilidad inmediata</td><td><span class="score mid">74%</span></td><td><span class="pill g">Confirmado para mañana</span></td></tr>
+      </table>
+    </div>
+
+    <div class="dash" id="d-sup2">
+      <div class="dashhead"><span class="who">Panel de Juan Camilo</span><span class="sees">Solamente su zona, Naples y Fort Myers. No ve la zona de Jairo ni la de Miami.</span></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">2</div><div class="t">Pedidos activos de su zona</div></div>
+        <div class="kpi"><div class="n">11</div><div class="t">Candidatos filtrados</div></div>
+        <div class="kpi"><div class="n">2</div><div class="t">Esperando su aprobación</div></div>
+        <div class="kpi"><div class="n">8</div><div class="t">Confirmados para mañana</div></div>
+      </div>
+      <table>
+        <tr><th>Candidato</th><th>Ciudad</th><th>Experiencia</th><th>Puntaje</th><th>Estado</th></tr>
+        <tr><td>Ejemplo, Mario T.</td><td>Fort Myers</td><td>5 años, herramientas propias</td><td><span class="score">90%</span></td><td><span class="pill y">Esperando aprobación</span></td></tr>
+        <tr><td>Ejemplo, Pedro L.</td><td>Naples</td><td>3 años, transporte propio</td><td><span class="score mid">78%</span></td><td><span class="pill g">Aprobado</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    SPR Group LLC. Demostración del sistema de reclutamiento con datos de ejemplo, diciembre de 2026. Los paneles reales funcionan sobre el CRM de la empresa, con los mismos permisos que muestra esta página.
+  </footer>
 </div>
 
 <script>
-const panels = {
-  dueno: {
-    perm: "<strong>Ve todo:</strong> las tres zonas, todos los pedidos, los candidatos, la base de datos completa y los números generales de la empresa.",
-    stats: [["38","Candidatos esta semana"],["6","Pedidos activos"],["3","Zonas en marcha"],["412","Personas en la base"]],
-    head: ["Zona","Pedido","Candidatos","Estado"],
-    rows: [["Tampa y Orlando","Personal de construcción, 15 personas","22","<span class='ok'>Filtrando</span>"],["Naples y Fort Myers","Personal de construcción, 10 personas","11","<span class='ok'>Filtrando</span>"],["Miami y Palm Bay","Sin pedidos esta semana","5","<span class='warn'>En espera</span>"]]
-  },
-  admin: {
-    perm: "<strong>Ve lo que necesita para pagar:</strong> horas trabajadas, tarifas y asistencia de cada persona colocada. No ve el reclutamiento ni las conversaciones con candidatos.",
-    stats: [["27","Personas trabajando"],["1,043","Horas esta semana"],["27","Asistencias completas"],["0","Faltas sin aviso"]],
-    head: ["Persona","Obra","Horas","Tarifa","Asistencia"],
-    rows: [["Ejemplo, Carlos M.","Tampa","40","Registrada","<span class='ok'>Foto con ubicación</span>"],["Ejemplo, José R.","Orlando","38","Registrada","<span class='ok'>Foto con ubicación</span>"],["Ejemplo, Luis P.","Tampa","40","Registrada","<span class='ok'>Foto con ubicación</span>"]]
-  },
-  rrhh: {
-    perm: "<strong>Ve las personas aprobadas por el supervisor:</strong> sus datos completos y el estado de la documentación, para completar el alta en la empresa que contrata.",
-    stats: [["9","Altas esta semana"],["7","Documentación completa"],["2","Documentos pendientes"],["9","Avisos enviados"]],
-    head: ["Persona","Teléfono","Documentación","Estado"],
-    rows: [["Ejemplo, Carlos M.","Registrado","Completa","<span class='ok'>Alta lista</span>"],["Ejemplo, Ana G.","Registrado","Falta un documento","<span class='warn'>En gestión</span>"],["Ejemplo, José R.","Registrado","Completa","<span class='ok'>Alta lista</span>"]]
-  },
-  sup1: {
-    perm: "<strong>Ve solamente su zona, Tampa y Orlando:</strong> sus pedidos, los candidatos filtrados por Rebeca para aprobar o rechazar, y la asistencia de su gente cada mañana.",
-    stats: [["22","Candidatos de su zona"],["2","Pedidos activos"],["15","Cupo del pedido actual"],["3","Esperando su aprobación"]],
-    head: ["Candidato","Ciudad","Experiencia","Estado"],
-    rows: [["Ejemplo, Carlos M.","Tampa","6 años","<span class='warn'>Esperando aprobación</span>"],["Ejemplo, José R.","Orlando","4 años","<span class='ok'>Aprobado</span>"],["Ejemplo, Luis P.","Tampa","8 años","<span class='ok'>Confirmado para mañana</span>"]]
-  },
-  sup2: {
-    perm: "<strong>Ve solamente su zona, Naples y Fort Myers:</strong> sus pedidos, sus candidatos y su asistencia. No ve la zona de Jairo ni la de Miami.",
-    stats: [["11","Candidatos de su zona"],["1","Pedido activo"],["10","Cupo del pedido actual"],["2","Esperando su aprobación"]],
-    head: ["Candidato","Ciudad","Experiencia","Estado"],
-    rows: [["Ejemplo, Mario T.","Fort Myers","5 años","<span class='warn'>Esperando aprobación</span>"],["Ejemplo, Pedro L.","Naples","3 años","<span class='ok'>Aprobado</span>"]]
+  // Tabs de roles
+  document.querySelectorAll('#tabs .tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('#tabs .tab').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.dash').forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      document.getElementById('d-' + t.dataset.d).classList.add('active');
+    });
+  });
+
+  // Simulación de WhatsApp
+  var script = [
+    {step:1, cls:'in',  html:'Hola, soy Rebeca, la asistente de SPR Group. Vi que aplicaste para la publicación de trabajo en Tampa, gracias por escribirnos. Para ubicarte rápido necesito conocerte un poco. Contame, qué trabajo sabés hacer.', tm:'9:41 AM'},
+    {step:2, cls:'out', html:'Hola, soy Carlos. Trabajo en construcción general, tengo 6 años de experiencia.', tm:'9:42 AM'},
+    {step:2, cls:'in',  html:'Perfecto, Carlos. En qué ciudad vivís.', tm:'9:42 AM'},
+    {step:2, cls:'out', html:'En Tampa.', tm:'9:43 AM'},
+    {step:2, cls:'in',  html:'Tenés herramientas propias y transporte para llegar a la obra.', tm:'9:43 AM'},
+    {step:2, cls:'out', html:'Sí, las dos cosas.', tm:'9:44 AM'},
+    {step:2, cls:'in',  html:'Últimos datos: podrías empezar mañana mismo, y a qué correo te mandamos la información.', tm:'9:44 AM'},
+    {step:2, cls:'out', html:'Sí, puedo mañana. Mi correo es carlos.ejemplo@mail.com', tm:'9:45 AM'},
+    {step:2, cls:'in',  html:'Listo, Carlos. Tu registro quedó completo y pasa al supervisor de tu zona. Si quedás aprobado te contactamos hoy mismo con la dirección y el horario. Gracias por postularte.', tm:'9:45 AM'},
+    {step:3, cls:'sys', html:'Rebeca le envía el resumen a Jairo, supervisor de Tampa y Orlando'},
+    {step:3, cls:'in',  html:'Jairo, candidato nuevo para el pedido de Tampa. Carlos M., construcción general, 6 años de experiencia, herramientas y transporte propios, disponibilidad inmediata. Puntaje de coincidencia: 92 por ciento. Lo aprobás para mañana.', tm:'9:47 AM'},
+    {step:3, cls:'out', html:'Aprobado. Que se presente mañana 7 AM en la obra de Tampa.', tm:'9:48 AM'},
+    {step:4, cls:'sys', html:'Día siguiente, 6:50 AM, control de asistencia'},
+    {step:4, cls:'out', html:'<span class="photo">Foto de llegada, obra de Tampa. Ubicación validada contra la dirección del proyecto, 6:52 AM.</span>Llegué, ya estoy en la obra.', tm:'6:52 AM'},
+    {step:4, cls:'in',  html:'Gracias, Carlos. Tu asistencia quedó registrada con la foto y la ubicación.', tm:'6:53 AM'},
+    {step:5, cls:'sys', html:'7:05 AM, un trabajador no se presenta y Rebeca activa la lista de espera'},
+    {step:5, cls:'in',  html:'Jairo, falta una persona en la obra de Tampa. Ya contacté a la lista de espera de tu zona: el primero confirmó y llega en 40 minutos. Puesto cubierto.', tm:'7:05 AM'},
+    {step:6, cls:'sys', html:'22:00, Recursos Humanos recibe el resumen del día y el dueño ve los números en su panel'}
+  ];
+  var chat = document.getElementById('chat');
+  var timers = [];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function play(){
+    clearTimers();
+    chat.innerHTML = '';
+    document.querySelectorAll('#feed .step').forEach(function(s){ s.classList.remove('on'); });
+    var delay = 500;
+    script.forEach(function(m){
+      timers.push(setTimeout(function(){
+        document.querySelectorAll('#feed .step').forEach(function(s){
+          if (parseInt(s.dataset.s, 10) === m.step) s.classList.add('on');
+        });
+        var d = document.createElement('div');
+        if (m.cls === 'sys') { d.className = 'msg sysmsg'; d.innerHTML = m.html; }
+        else { d.className = 'msg ' + m.cls; d.innerHTML = m.html + '<span class="tm">' + m.tm + '</span>'; }
+        chat.appendChild(d);
+        requestAnimationFrame(function(){ d.classList.add('show'); });
+        chat.scrollTop = chat.scrollHeight;
+      }, delay));
+      delay += (m.cls === 'sys') ? 1400 : 1750;
+    });
+    document.getElementById('playBtn').textContent = 'Reproducir de nuevo';
   }
-};
-function showRole(r){
-  const p = panels[r];
-  document.querySelectorAll('.role').forEach(b=>b.classList.toggle('active', b.dataset.r===r));
-  document.getElementById('f-role').value = r;
-  const users = {dueno:'alejandro.dueno', admin:'cony.admin', rrhh:'rrhh.spr', sup1:'jairo.tampa', sup2:'juancamilo.naples'};
-  document.getElementById('f-user').value = users[r];
-  let h = '<p class="perm">'+p.perm+'</p><div class="stats">';
-  p.stats.forEach(s=>{ h += '<div class="stat"><div class="n">'+s[0]+'</div><div class="t">'+s[1]+'</div></div>'; });
-  h += '</div><table><tr>';
-  p.head.forEach(c=>{ h += '<th>'+c+'</th>'; });
-  h += '</tr>';
-  p.rows.forEach(row=>{ h += '<tr>'; row.forEach(c=>{ h += '<td>'+c+'</td>'; }); h += '</tr>'; });
-  h += '</table>';
-  document.getElementById('panel').innerHTML = h;
-}
-showRole('sup1');
+  document.getElementById('playBtn').addEventListener('click', play);
+  timers.push(setTimeout(play, 900));
 </script>
 </body>
 </html>
