@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPR Group: accesos y paneles por rol, ejemplo</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Inter, Arial, sans-serif; background:#0d1b26; color:#e8edf1; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  .mark { font-family: Archivo, Arial, sans-serif; font-weight:800; font-size:30px; letter-spacing:1px; }
+  .mark span { color:#eb161a; }
+  .sub { color:#f5b921; font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
+  h1 { font-size:26px; margin:26px 0 8px; }
+  p.lead { color:#b9c6d0; line-height:1.55; max-width:760px; }
+  .demo-tag { display:inline-block; background:#f5b921; color:#0d1b26; font-weight:700; font-size:12px; padding:3px 10px; border-radius:3px; margin-top:14px; letter-spacing:1px; }
+  .grid { display:grid; grid-template-columns:320px 1fr; gap:22px; margin-top:26px; }
+  @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#122636; border:1px solid #1f3a4f; border-radius:3px; padding:20px; }
+  .card h2 { font-size:16px; margin-bottom:14px; color:#fff; }
+  label { display:block; font-size:12px; color:#9fb2c1; margin:12px 0 5px; letter-spacing:1px; text-transform:uppercase; }
+  input, select { width:100%; background:#0d1b26; border:1px solid #2b4a61; color:#e8edf1; padding:10px; border-radius:3px; font-size:14px; }
+  .btn { margin-top:16px; width:100%; background:#f5b921; color:#0d1b26; border:0; font-weight:700; padding:11px; border-radius:3px; cursor:pointer; font-size:14px; }
+  .roles { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .role { background:#0d1b26; border:1px solid #2b4a61; color:#cfe0ec; padding:8px 12px; border-radius:3px; cursor:pointer; font-size:13px; }
+  .role.active { background:#f5b921; color:#0d1b26; border-color:#f5b921; font-weight:700; }
+  .perm { font-size:13px; color:#b9c6d0; line-height:1.6; margin-bottom:14px; }
+  .perm strong { color:#f5b921; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:16px; }
+  .stat { background:#0d1b26; border:1px solid #1f3a4f; border-radius:3px; padding:12px; }
+  .stat .n { font-size:24px; font-weight:800; color:#fff; }
+  .stat .t { font-size:11px; color:#9fb2c1; text-transform:uppercase; letter-spacing:1px; margin-top:3px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:#9fb2c1; font-weight:600; padding:7px 8px; border-bottom:1px solid #2b4a61; text-transform:uppercase; font-size:11px; letter-spacing:1px; }
+  td { padding:8px; border-bottom:1px solid #1a3247; color:#dbe6ee; }
+  .ok { color:#7dd87d; } .warn { color:#f5b921; }
+  .note { margin-top:22px; font-size:13px; color:#8fa5b5; line-height:1.6; }
+  footer { margin-top:34px; font-size:12px; color:#63798a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">SPR<span>.</span></div>
+  <div class="sub">SPR Group LLC, Staffing and Recruiting</div>
+
+  <h1>Acceso al sistema desde la web, con usuario y contraseña</h1>
+  <p class="lead">Cada persona del equipo entra desde la página de SPR con su propio usuario y contraseña, y el sistema le muestra solamente la información que le corresponde según su rol. Nadie ve de más, y todo queda registrado en el mismo lugar.</p>
+  <div class="demo-tag">EJEMPLO PARA MOSTRAR, CON DATOS DE MUESTRA</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Ingreso al sistema</h2>
+      <label>Usuario</label>
+      <input id="f-user" type="text" value="jairo.tampa" readonly>
+      <label>Contraseña</label>
+      <input type="password" value="**********" readonly>
+      <label>Rol de ejemplo</label>
+      <select id="f-role">
+        <option value="dueno">Dueño, Alejandro</option>
+        <option value="admin">Administración, Cony</option>
+        <option value="rrhh">Recursos Humanos</option>
+        <option value="sup1" selected>Supervisor, Jairo (Tampa y Orlando)</option>
+        <option value="sup2">Supervisor, Juan Camilo (Naples y Fort Myers)</option>
+      </select>
+      <button class="btn" onclick="showRole(document.getElementById('f-role').value)">Entrar al panel</button>
+      <p class="note">En el sistema real cada usuario entra con su clave personal y ve únicamente su panel. Los permisos los define el dueño.</p>
+    </div>
+
+    <div class="card">
+      <div class="roles">
+        <button class="role" data-r="dueno" onclick="showRole('dueno')">Dueño</button>
+        <button class="role" data-r="admin" onclick="showRole('admin')">Administración</button>
+        <button class="role" data-r="rrhh" onclick="showRole('rrhh')">Recursos Humanos</button>
+        <button class="role active" data-r="sup1" onclick="showRole('sup1')">Supervisor Jairo</button>
+        <button class="role" data-r="sup2" onclick="showRole('sup2')">Supervisor Juan Camilo</button>
+      </div>
+      <div id="panel"></div>
+    </div>
+  </div>
+
+  <p class="note">Cómo se reparte la información: el dueño ve todo el sistema y define los permisos. Administración ve horas, tarifas y asistencia, que es lo que necesita para liquidar los pagos. Recursos Humanos ve los datos de las personas aprobadas para completar el alta y la documentación. Cada supervisor ve solamente su zona: sus pedidos, sus candidatos y la asistencia de su gente.</p>
+  <footer>SPR Group LLC. Ejemplo de accesos y paneles, diciembre de 2026.</footer>
+</div>
+
+<script>
+const panels = {
+  dueno: {
+    perm: "<strong>Ve todo:</strong> las tres zonas, todos los pedidos, los candidatos, la base de datos completa y los números generales de la empresa.",
+    stats: [["38","Candidatos esta semana"],["6","Pedidos activos"],["3","Zonas en marcha"],["412","Personas en la base"]],
+    head: ["Zona","Pedido","Candidatos","Estado"],
+    rows: [["Tampa y Orlando","Personal de construcción, 15 personas","22","<span class='ok'>Filtrando</span>"],["Naples y Fort Myers","Personal de construcción, 10 personas","11","<span class='ok'>Filtrando</span>"],["Miami y Palm Bay","Sin pedidos esta semana","5","<span class='warn'>En espera</span>"]]
+  },
+  admin: {
+    perm: "<strong>Ve lo que necesita para pagar:</strong> horas trabajadas, tarifas y asistencia de cada persona colocada. No ve el reclutamiento ni las conversaciones con candidatos.",
+    stats: [["27","Personas trabajando"],["1,043","Horas esta semana"],["27","Asistencias completas"],["0","Faltas sin aviso"]],
+    head: ["Persona","Obra","Horas","Tarifa","Asistencia"],
+    rows: [["Ejemplo, Carlos M.","Tampa","40","Registrada","<span class='ok'>Foto con ubicación</span>"],["Ejemplo, José R.","Orlando","38","Registrada","<span class='ok'>Foto con ubicación</span>"],["Ejemplo, Luis P.","Tampa","40","Registrada","<span class='ok'>Foto con ubicación</span>"]]
+  },
+  rrhh: {
+    perm: "<strong>Ve las personas aprobadas por el supervisor:</strong> sus datos completos y el estado de la documentación, para completar el alta en la empresa que contrata.",
+    stats: [["9","Altas esta semana"],["7","Documentación completa"],["2","Documentos pendientes"],["9","Avisos enviados"]],
+    head: ["Persona","Teléfono","Documentación","Estado"],
+    rows: [["Ejemplo, Carlos M.","Registrado","Completa","<span class='ok'>Alta lista</span>"],["Ejemplo, Ana G.","Registrado","Falta un documento","<span class='warn'>En gestión</span>"],["Ejemplo, José R.","Registrado","Completa","<span class='ok'>Alta lista</span>"]]
+  },
+  sup1: {
+    perm: "<strong>Ve solamente su zona, Tampa y Orlando:</strong> sus pedidos, los candidatos filtrados por Rebeca para aprobar o rechazar, y la asistencia de su gente cada mañana.",
+    stats: [["22","Candidatos de su zona"],["2","Pedidos activos"],["15","Cupo del pedido actual"],["3","Esperando su aprobación"]],
+    head: ["Candidato","Ciudad","Experiencia","Estado"],
+    rows: [["Ejemplo, Carlos M.","Tampa","6 años","<span class='warn'>Esperando aprobación</span>"],["Ejemplo, José R.","Orlando","4 años","<span class='ok'>Aprobado</span>"],["Ejemplo, Luis P.","Tampa","8 años","<span class='ok'>Confirmado para mañana</span>"]]
+  },
+  sup2: {
+    perm: "<strong>Ve solamente su zona, Naples y Fort Myers:</strong> sus pedidos, sus candidatos y su asistencia. No ve la zona de Jairo ni la de Miami.",
+    stats: [["11","Candidatos de su zona"],["1","Pedido activo"],["10","Cupo del pedido actual"],["2","Esperando su aprobación"]],
+    head: ["Candidato","Ciudad","Experiencia","Estado"],
+    rows: [["Ejemplo, Mario T.","Fort Myers","5 años","<span class='warn'>Esperando aprobación</span>"],["Ejemplo, Pedro L.","Naples","3 años","<span class='ok'>Aprobado</span>"]]
+  }
+};
+function showRole(r){
+  const p = panels[r];
+  document.querySelectorAll('.role').forEach(b=>b.classList.toggle('active', b.dataset.r===r));
+  document.getElementById('f-role').value = r;
+  const users = {dueno:'alejandro.dueno', admin:'cony.admin', rrhh:'rrhh.spr', sup1:'jairo.tampa', sup2:'juancamilo.naples'};
+  document.getElementById('f-user').value = users[r];
+  let h = '<p class="perm">'+p.perm+'</p><div class="stats">';
+  p.stats.forEach(s=>{ h += '<div class="stat"><div class="n">'+s[0]+'</div><div class="t">'+s[1]+'</div></div>'; });
+  h += '</div><table><tr>';
+  p.head.forEach(c=>{ h += '<th>'+c+'</th>'; });
+  h += '</tr>';
+  p.rows.forEach(row=>{ h += '<tr>'; row.forEach(c=>{ h += '<td>'+c+'</td>'; }); h += '</tr>'; });
+  h += '</table>';
+  document.getElementById('panel').innerHTML = h;
+}
+showRole('sup1');
+</script>
+</body>
+</html>
